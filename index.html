@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b55"><title>SKE Girls – Digitale trainersassistent</title>
+<style>
+:root{--navy:#102b55;--blue:#1769aa;--yellow:#ffd329;--bg:#f3f6fb;--ink:#17243a;--muted:#6d7890;--line:#e4e9f1;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(115deg,#102b55,#174b82);color:white;padding:22px max(22px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:13px}.crest{width:46px;height:46px;border-radius:13px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:18px}.brand h1{font-size:19px;margin:0}.brand p{margin:1px 0 0;color:#d9e7f7;font-size:12px}.demo{font-size:12px;background:#ffffff20;border:1px solid #ffffff40;padding:6px 10px;border-radius:30px}
+.layout{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:220px 1fr;gap:24px}
+nav{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content;position:sticky;top:18px}
+nav button{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#46536a;font:inherit;cursor:pointer;gap:10px;align-items:center;margin:2px 0}
+nav button.active,nav button:hover{background:#fff5c9;color:var(--navy);font-weight:700}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#98a2b3;padding:14px 12px 5px}
+main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:2px 0 20px}.heading h2{margin:0;font-size:26px;color:var(--navy)}.heading p{margin:4px 0 0;color:var(--muted)}
+.btn{background:var(--navy);color:white;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer}.btn.yellow{background:var(--yellow);color:var(--navy)}.btn.light{background:#edf2f8;color:var(--navy)}.btn.small{padding:7px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #142b4b08}.stat{font-size:28px;font-weight:800;color:var(--navy);line-height:1.2}.muted{color:var(--muted);font-size:13px}.card h3{margin:0 0 12px;color:var(--navy);font-size:16px}.wide{grid-column:span 2}.full{grid-column:1/-1}
+.list{display:grid;gap:0}.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.item:last-child{border:0}.pill{font-size:11px;font-weight:700;background:#e8f5ef;color:#14734f;padding:4px 8px;border-radius:20px}.pill.blue{background:#eaf2fc;color:#245a91}.pill.gold{background:#fff5c9;color:#765a00}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#45536a}input,select,textarea{width:100%;border:1px solid #d9e1eb;border-radius:9px;padding:10px;font:inherit;color:var(--ink);background:white}textarea{min-height:90px;resize:vertical}.span2{grid-column:1/-1}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.section{display:none}.section.active{display:block}.notice{background:#fff8d9;border:1px solid #f1df8d;border-radius:12px;padding:12px 14px;font-size:13px;color:#685300;margin-bottom:16px}
+.empty{padding:25px;text-align:center;color:var(--muted)}footer{text-align:center;color:#98a2b3;font-size:12px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr;padding:14px}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}nav button{white-space:nowrap;width:auto;font-size:13px}.nav-label{display:none}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.heading{align-items:center}.heading h2{font-size:22px}header{padding:16px}.demo{display:none}form{grid-template-columns:1fr}.span2{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="brand"><div class="crest">SKE</div><div><h1>SKE Girls</h1><p>Digitale trainersassistent</p></div></div><div class="demo">Eerste prototype · demogegevens</div></header>
+<div class="layout">
+<nav>
+<div class="nav-label">Werkruimte</div>
+<button class="active" data-page="dashboard">⌂ Dashboard</button>
+<button data-page="training">⚽ Trainingen</button>
+<button data-page="wedstrijden">▣ Wedstrijden</button>
+<button data-page="aanwezigheden">✓ Aanwezigheden</button>
+<div class="nav-label">Bibliotheek</div>
+<button data-page="oefeningen">▤ Oefeningen</button>
+<button data-page="documenten">▧ Documenten</button>
+</nav>
+<main>
+<section id="dashboard" class="section active">
+<div class="heading"><div><h2>Welkom, trainer!</h2><p>Alles voor een sterke voorbereiding, op één plek.</p></div><button class="btn yellow" onclick="showPage('training')">+ Training plannen</button></div>
+<div class="notice"><strong>Prototype:</strong> je kan hier al trainingen, wedstrijdnotities en aanwezigheden uitproberen. De gegevens worden voorlopig lokaal in deze browser bewaard. Er is nog geen koppeling met de bestaande evaluatie-app of Supabase.</div>
+<div class="grid">
+<div class="card"><div class="muted">Geplande trainingen</div><div class="stat" id="statTrain">0</div><div class="muted">In deze browser opgeslagen</div></div>
+<div class="card"><div class="muted">Wedstrijdvoorbereidingen</div><div class="stat" id="statMatch">0</div><div class="muted">Aangemaakte voorbereidingen</div></div>
+<div class="card"><div class="muted">Aanwezigheidsregistraties</div><div class="stat" id="statAttend">0</div><div class="muted">Trainingen en wedstrijden</div></div>
+<div class="card wide"><h3>Volgende stappen</h3><div class="list"><div class="item"><span>Trainingen plannen en bewaren</span><span class="pill">Beschikbaar</span></div><div class="item"><span>Wedstrijdvoorbereiding opbouwen</span><span class="pill">Beschikbaar</span></div><div class="item"><span>Oefeningenbibliotheek uitbreiden</span><span class="pill blue">Basisversie</span></div><div class="item"><span>Koppeling met coaches, speelsters en evaluaties</span><span class="pill gold">Volgende fase</span></div></div></div>
+<div class="card"><h3>Snelle acties</h3><div class="actions"><button class="btn small" onclick="showPage('training')">Training maken</button><button class="btn light small" onclick="showPage('wedstrijden')">Wedstrijd voorbereiden</button><button class="btn light small" onclick="showPage('aanwezigheden')">Aanwezigheid</button></div></div>
+</div></section>
+<section id="training" class="section">
+<div class="heading"><div><h2>Trainingen</h2><p>Plan een training en bewaar de inhoud.</p></div></div>
+<div class="grid"><div class="card wide"><h3>Nieuwe training</h3><form id="trainingForm">
+<label>Datum<input type="date" name="date" required></label><label>Team<select name="team"><option>Provinciale 1</option><option>Provinciale 2</option><option>Provinciale 3</option><option>Meisjes U16</option><option>Meisjes U13</option></select></label>
+<label>Focus / thema<input name="focus" placeholder="Bijv. opbouw van achteruit" required></label><label>Duur (minuten)<input type="number" name="duration" value="90" min="1"></label>
+<label class="span2">Opbouw en inhoud<textarea name="content" placeholder="Warming-up, oefenvormen, coachingpunten..."></textarea></label><div class="span2 actions"><button class="btn" type="submit">Training bewaren</button></div></form></div>
+<div class="card"><h3>Mijn trainingen</h3><div id="trainingList" class="list"><div class="empty">Nog geen trainingen bewaard.</div></div></div></div>
+</section>
+<section id="wedstrijden" class="section">
+<div class="heading"><div><h2>Wedstrijdvoorbereiding</h2><p>Leg de afspraken en aandachtspunten vast.</p></div></div>
+<div class="grid"><div class="card wide"><h3>Nieuwe voorbereiding</h3><form id="matchForm">
+<label>Wedstrijddatum<input type="date" name="date" required></label><label>Tegenstander<input name="opponent" placeholder="Naam tegenstander" required></label>
+<label>Team<select name="team"><option>Provinciale 1</option><option>Provinciale 2</option><option>Provinciale 3</option><option>Meisjes U16</option><option>Meisjes U13</option></select></label><label>Eigen formatie<input name="formation" placeholder="Bijv. 4-3-3"></label>
+<label class="span2">Wedstrijdplan / teamafspraken<textarea name="plan" placeholder="Speelwijze, pressie, omschakeling, stilstaande fases..."></textarea></label><label class="span2">Aandachtspunten na de wedstrijd<textarea name="review" placeholder="Wat nemen we mee?"></textarea></label><div class="span2"><button class="btn" type="submit">Voorbereiding bewaren</button></div></form></div>
+<div class="card"><h3>Opgeslagen wedstrijden</h3><div id="matchList" class="list"><div class="empty">Nog geen voorbereidingen.</div></div></div></div>
+</section>
+<section id="aanwezigheden" class="section">
+<div class="heading"><div><h2>Aanwezigheden</h2><p>Registreer aantallen voor trainingen en wedstrijden.</p></div></div>
+<div class="grid"><div class="card"><h3>Nieuwe registratie</h3><form id="attendanceForm">
+<label>Type<select name="type"><option>Training</option><option>Wedstrijd</option></select></label><label>Team<select name="team"><option>Provinciale 1</option><option>Provinciale 2</option><option>Provinciale 3</option><option>Meisjes U16</option><option>Meisjes U13</option></select></label>
+<label>Datum<input type="date" name="date" required></label><label>Aantal aanwezig<input type="number" name="present" min="0" value="0" required></label><label>Totaal aantal speelsters<input type="number" name="total" min="1" value="15" required></label><div class="span2"><button class="btn" type="submit">Registratie bewaren</button></div></form><p class="muted">Percentage wordt automatisch berekend. Dit is voorlopig een teamtotaal, nog geen individuele aanwezigheidslijst.</p></div>
+<div class="card wide"><h3>Overzicht</h3><div id="attendanceList"><div class="empty">Nog geen aanwezigheden geregistreerd.</div></div></div></div>
+</section>
+<section id="oefeningen" class="section">
+<div class="heading"><div><h2>Oefeningenbibliotheek</h2><p>Een eerste verzameling om je trainingsvoorbereiding op te bouwen.</p></div></div>
+<div class="grid">
+<div class="card"><h3>Rondo 5 + 2</h3><p class="muted">Balbezit · techniek · vrijlopen</p><p>Vijf speelsters houden de bal in bezit tegen twee verdedigers. Na balverlies wisselt de speelster die de fout maakt met een verdediger.</p><span class="pill blue">10–15 min</span></div>
+<div class="card"><h3>Positiespel 4v4 + 3</h3><p class="muted">Balbezit · omschakeling</p><p>Vier tegen vier met drie neutrale speelsters. Zoek de vrije speelster en verplaats het spel naar de andere zone.</p><span class="pill blue">15–20 min</span></div>
+<div class="card"><h3>Afwerken na flankaanval</h3><p class="muted">Aanval · voorzet · afwerking</p><p>Combinatie via de flank, gevolgd door een voorzet en loopacties richting eerste paal, tweede paal en zestienmeter.</p><span class="pill blue">15 min</span></div>
+<div class="card"><h3>Omschakeling 5v5</h3><p class="muted">Reactie · mentaliteit</p><p>Bij balverovering zo snel mogelijk vooruit spelen. Bij balverlies onmiddellijk druk op de bal en compact aansluiten.</p><span class="pill blue">12–15 min</span></div>
+</div></section>
+<section id="documenten" class="section">
+<div class="heading"><div><h2>Documenten</h2><p>Ruimte voor clubafspraken, oefenfiches en trainersdocumenten.</p></div></div>
+<div class="card"><h3>Documentenbibliotheek</h3><p>Deze module wordt in een volgende fase gekoppeld aan gedeelde bestanden en toegangsrechten.</p><div class="notice">Tip: gebruik voorlopig de bestaande clubopslag voor documenten die door meerdere trainers moeten worden geraadpleegd. Upload hier nog geen vertrouwelijke spelersinformatie.</div></div>
+</section>
+</main></div><footer>SKE Girls · Digitale trainersassistent · Prototype</footer>
+<script>
+const KEY='ske-trainersassistent-v1';
+let data={trainings:[],matches:[],attendance:[]};
+try{data=Object.assign(data,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(d){return d?new Date(d+'T12:00:00').toLocaleDateString('nl-BE'):'—'}
+document.getElementById('trainingForm').addEventListener('submit',e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));data.trainings.unshift(f);e.target.reset();save()});
+document.getElementById('matchForm').addEventListener('submit',e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));data.matches.unshift(f);e.target.reset();save()});
+document.getElementById('attendanceForm').addEventListener('submit',e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));f.present=Number(f.present);f.total=Number(f.total);if(f.present>f.total){alert('Aanwezig kan niet hoger zijn dan het totaal.');return}data.attendance.unshift(f);e.target.reset();save()});
+function render(){
+document.getElementById('statTrain').textContent=data.trainings.length;document.getElementById('statMatch').textContent=data.matches.length;document.getElementById('statAttend').textContent=data.attendance.length;
+document.getElementById('trainingList').innerHTML=data.trainings.length?data.trainings.map(x=>'<div class="item"><div><strong>'+esc(x.focus)+'</strong><div class="muted">'+fmt(x.date)+' · '+esc(x.team)+' · '+esc(x.duration)+' min</div></div><span class="pill">Gepland</span></div>').join(''):'<div class="empty">Nog geen trainingen bewaard.</div>';
+document.getElementById('matchList').innerHTML=data.matches.length?data.matches.map(x=>'<div class="item"><div><strong>'+esc(x.opponent)+'</strong><div class="muted">'+fmt(x.date)+' · '+esc(x.team)+' · '+esc(x.formation)+'</div></div><span class="pill blue">Plan</span></div>').join(''):'<div class="empty">Nog geen voorbereidingen.</div>';
+document.getElementById('attendanceList').innerHTML=data.attendance.length?'<table><thead><tr><th>Datum</th><th>Type</th><th>Team</th><th>Aanwezig</th><th>Percentage</th></tr></thead><tbody>'+data.attendance.map(x=>'<tr><td>'+fmt(x.date)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.team)+'</td><td>'+x.present+'/'+x.total+'</td><td><strong>'+Math.round(x.present/x.total*100)+'%</strong></td></tr>').join('')+'</tbody></table>':'<div class="empty">Nog geen aanwezigheden geregistreerd.</div>';
+}
+render();
+</script></body></html>
